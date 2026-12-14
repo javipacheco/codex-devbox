@@ -1,0 +1,24 @@
+[Unit]
+Description=codex-devbox-api (FastAPI + Codex CLI)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=@@DEPLOY_REMOTE_USER@@
+Group=@@DEPLOY_REMOTE_GROUP@@
+WorkingDirectory=@@DEPLOY_API_DIR@@
+Environment=HOME=@@DEPLOY_REMOTE_HOME@@
+Environment=PATH=@@DEPLOY_REMOTE_HOME@@/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=CODEX_DEVBOX_DATA_DIR=@@DEPLOY_REMOTE_HOME@@/.local/share/codex-devbox-api
+Environment=CODEX_DEVBOX_CORS_ORIGINS=@@DEPLOY_CORS_ORIGINS@@
+EnvironmentFile=-@@DEPLOY_API_DIR@@/.env
+ExecStart=@@DEPLOY_API_DIR@@/.venv/bin/python -m api serve
+Restart=on-failure
+RestartSec=5
+KillMode=control-group
+TimeoutStopSec=10
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

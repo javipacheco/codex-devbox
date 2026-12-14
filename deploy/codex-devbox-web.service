@@ -1,0 +1,28 @@
+[Unit]
+Description=codex-devbox-web (independent prompt library)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=@@DEPLOY_REMOTE_USER@@
+Group=@@DEPLOY_REMOTE_GROUP@@
+WorkingDirectory=@@DEPLOY_WEB_DIR@@
+Environment=HOME=@@DEPLOY_REMOTE_HOME@@
+Environment=CODEX_WEB_HOST=0.0.0.0
+Environment=CODEX_WEB_PORT=3000
+Environment=CODEX_WEB_API_BASE_URL=@@DEPLOY_API_BASE_URL@@/v1
+EnvironmentFile=-@@DEPLOY_WEB_DIR@@/.env
+ExecStart=@@DEPLOY_WEB_DIR@@/server/.venv/bin/python @@DEPLOY_WEB_DIR@@/server/server.py
+Restart=on-failure
+RestartSec=5
+KillMode=control-group
+TimeoutStopSec=10
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
